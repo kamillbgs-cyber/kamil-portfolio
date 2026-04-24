@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #02040a;
+    --foreground: #ffffff;
+    --accent-blue: #00d2ff;
+    --accent-purple: #9d50bb;
+    --cold-blue: #a5f3fc;
+    --neural-blue: #0a192f;
+    --system-mono: 'JetBrains Mono', 'Fira Code', 'Roboto Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--background);
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(0, 210, 255, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 0% 50%, rgba(157, 80, 187, 0.03) 0%, transparent 40%);
+  }
+}
+
+@layer components {
+  .neural-glow {
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.2), 0 0 40px rgba(157, 80, 187, 0.2);
+  }
+
+  .text-neural {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-blue via-white to-accent-purple;
+    filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.3));
+  }
+
+  .floating-node {
+    @apply relative flex items-center justify-center rounded-full border border-white/10 bg-white/5 backdrop-blur-md cursor-pointer transition-all duration-700;
+  }
+
+  .floating-node:hover {
+    @apply border-accent-blue/40 bg-white/10 scale-110;
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+  }
+}
+
+/* Experimental Animations */
+@keyframes neural-pulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.05); }
+}
+
+.animate-neural {
+  animation: neural-pulse 8s ease-in-out infinite;
+}
+
+@keyframes holographic-flicker {
+  0% { opacity: 0.8; }
+  5% { opacity: 0.9; }
+  10% { opacity: 0.8; }
+  15% { opacity: 1; }
+  25% { opacity: 0.8; }
+  30% { opacity: 0.9; }
+  100% { opacity: 0.8; }
+}
+
+.holographic {
+  animation: holographic-flicker 4s linear infinite;
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.1), inset 0 0 10px rgba(0, 210, 255, 0.05);
+}
+
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.9;
+    filter: brightness(1.2) contrast(1.1);
+  }
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-10px) translateX(5px); }
+  50% { transform: translateY(-5px) translateX(10px); }
+  75% { transform: translateY(5px) translateX(5px); }
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  @apply transition-colors hover:bg-white/20;
+}
+
+.neural-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+}
+
+.glow-cursor {
+  background: radial-gradient(600px circle at var(--x) var(--y), rgba(165, 243, 252, 0.04), transparent 40%);
+}
+
+.card-3d-wrap {
+  perspective: 1000px;
+}
+
+.card-3d-content {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
+}
+
+.reflection-effect {
+  @apply absolute inset-0 pointer-events-none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.group:hover .reflection-effect {
+  opacity: 1;
+}
